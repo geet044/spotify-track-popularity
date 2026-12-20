@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.log
+.cache/
+desktop.ini
+.DS_Store
+backend/.cache
+backend/__pycache__/
+data/
+models/spotify_random_forest.pkl
