@@ -38,6 +38,9 @@ def search_tracks(query: str, limit: int = 10):
             "name": item["name"],
             "artist": item["artists"][0]["name"],
             "album": item["album"]["name"],
+            "image": (item["album"]["images"][0]["url"]
+            if item["album"]["images"]
+            else None),
             "spotify_id": item["id"],
             "popularity": item.get("popularity"),
             "url": item["external_urls"]["spotify"]

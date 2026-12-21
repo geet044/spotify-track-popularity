@@ -1,23 +1,34 @@
 
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import joblib
 import pandas as pd
-
-from backend.spotify_api import search_tracks
-from dotenv import load_dotenv
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parent
-load_dotenv(BASE_DIR / ".env")
+from backend.spotify_api import search_tracks
 
 # Load trained model
-model = joblib.load("models/spotify_random_forest.pkl")
+BASE_DIR = Path(__file__).resolve().parent.parent
+MODEL_PATH = BASE_DIR / "models" / "spotify_random_forest.pkl"
+
+model = joblib.load(MODEL_PATH)
 
 app = FastAPI(
     title="Spotify Track Popularity Predictor",
     description="Spotify search and track popularity prediction API",
     version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 

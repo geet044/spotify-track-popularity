@@ -9,4 +9,11 @@ desktop.ini
 backend/.cache
 backend/__pycache__/
 data/
+.cache/
 models/spotify_random_forest.pkl
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Editor
+.vscode/

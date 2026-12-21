@@ -117,6 +117,93 @@ Interactive documentation:
 | GET | `/search?q=track_name` | Search Spotify tracks |
 | POST | `/predict` | Predict track popularity |
 
+
+## Running the Project Locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/geet044/spotify-track-popularity.git
+cd spotify-track-popularity
+```
+
+### 2. Set up the Python environment
+
+```bash
+python -m venv .venv
+```
+
+Activate it on Windows:
+
+```bash
+.venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+### 3. Download the trained model
+
+Download `spotify_random_forest.pkl` from the GitHub Releases section.
+
+Place it inside:
+
+```text
+models/spotify_random_forest.pkl
+```
+
+### 4. Configure Spotify API credentials
+
+Create a file named `.env` inside the `backend` folder.
+
+Add your Spotify Developer credentials:
+
+```env
+SPOTIFY_CLIENT_ID=your_client_id
+SPOTIFY_CLIENT_SECRET=your_client_secret
+```
+
+Never commit your actual `.env` file.
+
+### 5. Start the backend
+
+From the project root:
+
+```bash
+python -m uvicorn backend.main:app --reload
+```
+
+Backend API: http://127.0.0.1:8000
+
+API documentation: http://127.0.0.1:8000/docs
+
+### 6. Start the frontend
+
+Open a second terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend: http://localhost:5173
+
+## Technologies Used
+
+- Python
+- React
+- Vite
+- FastAPI
+- Spotify Web API
+- Scikit-learn
+- Random Forest Regression
+- TensorFlow / Keras (additional deep learning model)
+- Pandas and NumPy
+
 ## Prediction Input
 
 The `/predict` endpoint accepts 15 features:
