@@ -74,6 +74,25 @@ SPOTIFY_CLIENT_SECRET=your_client_secret
 
 Use your own Spotify Developer credentials. Never commit this file.
 
+### Download the Trained Model
+
+The trained Random Forest model is hosted separately because of GitHub's file-size limit.
+
+1. Visit the [Latest Release](https://github.com/geet044/spotify-track-popularity/releases/latest).
+2. Download `spotify_random_forest.pkl` from the release assets.
+3. Place the downloaded file inside the project's `models/` folder.
+
+Your folder structure should look like this:
+
+```text
+models/
+├── spotify_random_forest.pkl
+├── spotify_popularity_model.keras
+└── spotify_preprocessor.joblib
+```
+
+The API requires this model file to run the `/predict` endpoint.
+
 ## Running the API
 
 From the project root, run:
