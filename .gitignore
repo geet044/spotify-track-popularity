@@ -14,6 +14,6 @@ models/spotify_random_forest.pkl
 # Frontend
 frontend/node_modules/
 frontend/dist/
-
+.cache
 # Editor
 .vscode/
