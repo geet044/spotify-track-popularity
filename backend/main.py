@@ -17,6 +17,8 @@ PREPROCESSOR_PATH = BASE_DIR / "models" / "spotify_preprocessor.joblib"
 
 # Download Random Forest model if it is missing
 import urllib.request
+import ssl
+import certifi
 
 if not MODEL_PATH.exists():
     MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -27,7 +29,10 @@ if not MODEL_PATH.exists():
     )
 
     print("Downloading Random Forest model...")
-    urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
+    context = ssl.create_default_context(cafile=certifi.where())
+
+with urllib.request.urlopen(MODEL_URL, context=context) as response:
+    MODEL_PATH.write_bytes(response.read())
     print("Model download complete!")
 
 # Load Random Forest model
