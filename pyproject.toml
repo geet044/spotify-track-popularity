@@ -1,7 +1,19 @@
+
 [project]
 name = "dead-air-api"
 version = "1.0.0"
 requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "spotipy",
+    "python-dotenv",
+    "pandas",
+    "numpy",
+    "scikit-learn==1.6.1",
+    "joblib",
+    "certifi"
+]
 
 [tool.vercel]
 entrypoint = "backend.main:app"
