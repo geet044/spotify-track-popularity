@@ -1,0 +1,3 @@
+models/spotify_random_forest.pkl
+.venv/
+__pycache__/
