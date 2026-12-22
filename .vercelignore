@@ -1,3 +1,8 @@
 models/spotify_random_forest.pkl
+data/
 .venv/
+.git/
 __pycache__/
+*.pyc
+frontend/node_modules/
+frontend/dist/
