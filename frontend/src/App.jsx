@@ -92,37 +92,18 @@ async function predictPopularity(e) {
     );
 
     // Try both models first
-    const compareResponse = await fetch(`${API}/predict/compare`, {
+    const response = await fetch(`${API}/predict`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(numericFeatures),
     });
 
-    if (compareResponse.ok) {
-      const data = await compareResponse.json();
-      setPrediction({
-        random_forest: data.random_forest,
-        deep_learning: data.deep_learning,
-        difference: data.difference,
-      });
-    } else {
-      // Local Windows fallback: Random Forest only
-      const rfResponse = await fetch(`${API}/predict`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(numericFeatures),
-      });
-
-      if (!rfResponse.ok) throw new Error();
-
-      const data = await rfResponse.json();
-
+    if (!response.ok) throw new Error();
+      const data = await response.json();
       setPrediction({
         random_forest: data.predicted_popularity,
-        deep_learning: null,
-        difference: null,
       });
-    }
+
   } catch {
     setError("Prediction failed. Please check your feature values.");
   } finally {
@@ -140,10 +121,6 @@ async function predictPopularity(e) {
   const needle = station < 0 ? 8 : 8 + (station / Math.max(tracks.length - 1, 1)) * 84;
   const rfLit = prediction
   ? Math.round(prediction.random_forest / 5)
-  : 0;
-
-const dlLit = prediction?.deep_learning != null
-  ? Math.round(prediction.deep_learning / 5)
   : 0;
 
   return (
@@ -248,34 +225,6 @@ const dlLit = prediction?.deep_learning != null
       ))}
     </div>
   </div>
-
-  <div className="model-reading">
-    <div>
-      <small>DEEP LEARNING</small>
-      <strong>
-        {prediction?.deep_learning != null
-          ? prediction.deep_learning.toFixed(2)
-          : "--"}
-      </strong>
-    </div>
-
-    <div className="signal-bars">
-      {Array.from({ length: 20 }, (_, i) => (
-        <i
-          key={i}
-          className={i < dlLit ? "on" : ""}
-        />
-      ))}
-    </div>
-  </div>
-
-  {prediction && (
-    <p className="comparison-note">
-      {prediction.deep_learning != null
-        ? `Difference between models: ${prediction.difference.toFixed(2)} points`
-        : "Deep Learning comparison will be available when the cloud model is connected."}
-    </p>
-  )}
 
   <small>
     Predicted popularity out of 100. These are model estimates,
