@@ -1,23 +1,49 @@
-# Spotify Track Popularity Prediction 🎵
+# Dead air — Spotify Track Popularity Prediction 🎵
 
-A machine learning project that predicts the popularity of Spotify tracks using their audio features and genre. It also integrates the Spotify Web API to search for tracks and retrieve their metadata.
+**Dead air** is a machine learning project that predicts the popularity of Spotify tracks using their audio features and genre. It combines a trained Random Forest regression model, the Spotify Web API, and an interactive React frontend with an analog radio-inspired interface.
+
+## 🌐 Live Demo
+
+- **Application:** https://spotify-track-popularity.vercel.app/
+- **Backend API:** https://dead-air-api.vercel.app/
+- **API Documentation:** https://dead-air-api.vercel.app/docs
 
 ## Features
 
 - **Spotify Track Search:** Search for tracks using the Spotify Web API.
-- **Popularity Prediction:** Predict track popularity using a trained Random Forest regression model.
-- **REST API:** Built with FastAPI.
-- **Interactive API Documentation:** Test endpoints using Swagger UI.
-- **Machine Learning Pipeline:** Uses audio features and track genre as model inputs.
+- **Popularity Prediction:** Estimate track popularity using a trained Random Forest regression model.
+- **Audio Feature Inputs:** Use track audio characteristics and genre as prediction inputs.
+- **Interactive Interface:** A radio-inspired frontend for exploring tracks and predictions.
+- **REST API:** Backend developed using FastAPI.
+- **API Documentation:** Interactive Swagger UI for testing endpoints.
+- **Machine Learning Pipeline:** Uses numerical audio features and genre encoding.
 
 ## Tech Stack
 
+**Frontend**
+- React
+- Vite
+- CSS
+
+**Backend**
 - Python
 - FastAPI
+- Uvicorn
+- Spotipy
+
+**Machine Learning**
 - Scikit-learn
-- Pandas and NumPy
+- Random Forest Regression
+- Pandas
+- NumPy
 - Joblib
-- Spotipy (Spotify Web API wrapper)
+
+**Additional Model Development**
+- TensorFlow / Keras
+
+**Deployment**
+- Vercel
+- GitHub Releases
 
 ## Project Structure
 
@@ -26,11 +52,19 @@ spotify-track-popularity/
 │
 ├── backend/
 │   ├── main.py
-│   ├── spotify_api.py
-│   └── .env
+│   └── spotify_api.py
+│
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   └── app.css
+│   ├── package.json
+│   └── index.html
 │
 ├── models/
-│   └── spotify_random_forest.pkl
+│   ├── spotify_random_forest_50.pkl
+│   ├── spotify_popularity_model.keras
+│   └── spotify_preprocessor.joblib
 │
 ├── data/
 ├── requirements.txt
@@ -38,87 +72,27 @@ spotify-track-popularity/
 └── README.md
 ```
 
-## Installation
+## Machine Learning Model
 
-1. Clone this repository:
+The deployed application uses a Random Forest Regression pipeline trained on Spotify track audio features and genre.
 
-```bash
-git clone YOUR_REPOSITORY_URL
-cd spotify-track-popularity
-```
+**Random Forest configuration**
+- Number of estimators: 50
+- Random state: 42
+- Preprocessing: StandardScaler and OneHotEncoder
+- Output: Predicted popularity score
 
-2. Create and activate a virtual environment:
+**Evaluation metrics**
 
-```bash
-python -m venv .venv
-```
+| Metric | Score |
+|---|---:|
+| MAE | 10.5513 |
+| RMSE | 15.6528 |
+| R² | 0.5116 |
 
-Windows PowerShell:
+The project also includes an independently developed Deep Learning model using TensorFlow/Keras. It was evaluated separately but is not currently integrated into the deployed application.
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-3. Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-4. Create a `.env` file inside the `backend` folder:
-
-```env
-SPOTIFY_CLIENT_ID=your_client_id
-SPOTIFY_CLIENT_SECRET=your_client_secret
-```
-
-Use your own Spotify Developer credentials. Never commit this file.
-
-### Download the Trained Model
-
-The trained Random Forest model is hosted separately because of GitHub's file-size limit.
-
-1. Visit the [Latest Release](https://github.com/geet044/spotify-track-popularity/releases/latest).
-2. Download `spotify_random_forest.pkl` from the release assets.
-3. Place the downloaded file inside the project's `models/` folder.
-
-Your folder structure should look like this:
-
-```text
-models/
-├── spotify_random_forest.pkl
-├── spotify_popularity_model.keras
-└── spotify_preprocessor.joblib
-```
-
-The API requires this model file to run the `/predict` endpoint.
-
-## Running the API
-
-From the project root, run:
-
-```bash
-uvicorn backend.main:app --reload
-```
-
-The API will be available at:
-
-`http://127.0.0.1:8000`
-
-Interactive documentation:
-
-`http://127.0.0.1:8000/docs`
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | Check API status |
-| GET | `/search?q=track_name` | Search Spotify tracks |
-| POST | `/predict` | Predict track popularity |
-
-
-## Running the Project Locally
+## Installation and Local Setup
 
 ### 1. Clone the repository
 
@@ -133,10 +107,10 @@ cd spotify-track-popularity
 python -m venv .venv
 ```
 
-Activate it on Windows:
+Activate on Windows PowerShell:
 
-```bash
-.venv\Scripts\activate
+```powershell
+.venv\Scripts\Activate.ps1
 ```
 
 Install dependencies:
@@ -145,28 +119,30 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-### 3. Download the trained model
+### 3. Configure Spotify API credentials
 
-Download `spotify_random_forest.pkl` from the GitHub Releases section.
-
-Place it inside:
-
-```text
-models/spotify_random_forest.pkl
-```
-
-### 4. Configure Spotify API credentials
-
-Create a file named `.env` inside the `backend` folder.
-
-Add your Spotify Developer credentials:
+Create a `.env` file inside the `backend` directory:
 
 ```env
 SPOTIFY_CLIENT_ID=your_client_id
 SPOTIFY_CLIENT_SECRET=your_client_secret
 ```
 
-Never commit your actual `.env` file.
+Use your own Spotify Developer credentials. Never commit your actual `.env` file.
+
+### 4. Download the trained model
+
+The deployed Random Forest model is hosted separately through GitHub Releases because of its file size.
+
+[Download the 50-tree Random Forest model](https://github.com/geet044/spotify-track-popularity/releases/download/v1.0.0/spotify_random_forest_50.pkl)
+
+Place it inside:
+
+```text
+models/spotify_random_forest_50.pkl
+```
+
+If the model file is missing, the backend is configured to download it automatically from the GitHub Release.
 
 ### 5. Start the backend
 
@@ -176,9 +152,9 @@ From the project root:
 python -m uvicorn backend.main:app --reload
 ```
 
-Backend API: http://127.0.0.1:8000
+Backend: `http://127.0.0.1:8000`
 
-API documentation: http://127.0.0.1:8000/docs
+API documentation: `http://127.0.0.1:8000/docs`
 
 ### 6. Start the frontend
 
@@ -190,50 +166,35 @@ npm install
 npm run dev
 ```
 
-Frontend: http://localhost:5173
+Frontend: `http://localhost:5173`
 
-## Technologies Used
+The frontend's API configuration currently points to the deployed Vercel backend. For a fully local setup, change the API base URL in `frontend/src/App.jsx` to:
 
-- Python
-- React
-- Vite
-- FastAPI
-- Spotify Web API
-- Scikit-learn
-- Random Forest Regression
-- TensorFlow / Keras (additional deep learning model)
-- Pandas and NumPy
+```javascript
+const API = "http://127.0.0.1:8000";
+```
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Check API status |
+| GET | `/search?q=track_name` | Search Spotify tracks |
+| POST | `/predict` | Predict track popularity using Random Forest |
 
 ## Prediction Input
 
 The `/predict` endpoint accepts 15 features:
 
-- duration_ms
-- explicit
-- danceability
-- energy
-- key
-- loudness
-- mode
-- speechiness
-- acousticness
-- instrumentalness
-- liveness
-- valence
-- tempo
-- time_signature
-- track_genre
-
-The endpoint returns a predicted popularity score from the trained Random Forest model.
-
-## Important Note
-
-Spotify search provides track metadata. The prediction endpoint separately accepts audio-feature inputs. Spotify search results are not treated as a source of the model's audio features or actual popularity labels.
-
-## Model
-
-The project uses a trained Random Forest regression pipeline to estimate track popularity from audio features and genre.
-
-## Disclaimer
-
-This is an educational machine learning project and is not affiliated with or endorsed by Spotify.
+- `duration_ms`
+- `explicit`
+- `danceability`
+- `energy`
+- `key`
+- `loudness`
+- `mode`
+- `speechiness`
+- `acousticness`
+- `instrumentalness`
+- `liveness`
+- `val
