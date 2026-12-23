@@ -31,9 +31,9 @@ if not MODEL_PATH.exists():
     print("Downloading Random Forest model...")
     context = ssl.create_default_context(cafile=certifi.where())
 
-with urllib.request.urlopen(MODEL_URL, context=context) as response:
-    MODEL_PATH.write_bytes(response.read())
-    print("Model download complete!")
+    with urllib.request.urlopen(MODEL_URL, context=context) as response:
+        MODEL_PATH.write_bytes(response.read())
+        print("Model download complete!")
 
 # Load Random Forest model
 model = joblib.load(MODEL_PATH)
