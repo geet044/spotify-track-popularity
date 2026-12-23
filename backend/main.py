@@ -11,7 +11,7 @@ from backend.spotify_api import search_tracks
 
 # Project paths
 BASE_DIR = Path(__file__).resolve().parent.parent
-MODEL_PATH = BASE_DIR / "models" / "spotify_random_forest.pkl"
+MODEL_PATH = BASE_DIR / "models" / "spotify_random_forest_50.pkl"
 DL_MODEL_PATH = BASE_DIR / "models" / "spotify_popularity_model.keras"
 PREPROCESSOR_PATH = BASE_DIR / "models" / "spotify_preprocessor.joblib"
 
@@ -25,7 +25,7 @@ if not MODEL_PATH.exists():
 
     MODEL_URL = (
         "https://github.com/geet044/spotify-track-popularity/"
-        "releases/download/v1.0.0/spotify_random_forest.pkl"
+        "releases/download/v1.0.0/spotify_random_forest_50.pkl"
     )
 
     print("Downloading Random Forest model...")
