@@ -49,7 +49,8 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
-        "https://dead-air-pd0h4k824-geet12.vercel.app"
+        "https://dead-air-pd0h4k824-geet12.vercel.app",
+        "https://spotify-track-popularity.vercel.app"
     ],
     allow_credentials=True,
     allow_methods=["*"],
